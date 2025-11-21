@@ -1,0 +1,7 @@
+logLevel = "debug"
+telemetry = false
+
+[install]
+saveTextLockfile = true
+linker = "isolated"
+

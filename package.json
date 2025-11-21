@@ -1,0 +1,50 @@
+{
+  "name": "@pro/root",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "clean": "rimraf node_modules **/node_modules bun.* **/bun.* **/.nuxt"
+  },
+  "workspaces": {
+    "packages": [
+      "shared",
+      "ui.profound",
+      "ui.trac"
+    ]
+  },
+  "catalog": {
+    "@types/bun": "latest",
+    "typescript": "5.9.3",
+    "@iconify-json/lucide": "1.2.72",
+    "@nuxt/content": "3.8.2",
+    "@nuxt/fonts": "0.12.1",
+    "@nuxt/hints": "1.0.0-alpha.1",
+    "@nuxt/icon": "2.1.0",
+    "@nuxt/image": "2.0.0",
+    "@nuxt/scripts": "0.13.0",
+    "@unhead/vue": "2.0.3",
+    "@tailwindcss/typography": "0.5.19",
+    "@tailwindcss/vite": "4.1.17",
+    "better-sqlite3": "12.4.5",
+    "daisyui": "5.5.5",
+    "nuxt": "4.2.1",
+    "tailwindcss": "4.1.17",
+    "vue": "3.5.24",
+    "vue-router": "4.6.3"
+  },
+  "dependencies": {
+    "@pro/shared": "workspace:*",
+    "@pro/site": "workspace:*",
+    "@pro/trac": "workspace:*"
+  },
+  "devDependencies": {
+    "rimraf": "6.0.1",
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "catalog:"
+  }
+}
