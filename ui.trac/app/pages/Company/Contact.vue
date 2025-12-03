@@ -145,6 +145,7 @@
     </section>
 
   <!-- CONTACT FORM  -->
+    <!-- CONTACT FORM  -->
     <section class="bg-base-100 py-20 px-4">
       <div class="max-w-4xl mx-auto">
         <div class="text-center mb-12">
@@ -161,34 +162,52 @@
             <form class="space-y-6">
               
               <!-- Name and Email Row -->
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-6 justify-items-center">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div class="form-control">
                   <label class="label">
                     <span class="label-text font-semibold">Your Name *</span>
                   </label>
-                  <input type="text" placeholder="John Doe" class="input input-bordered bg-base-100" required />
+                  <input 
+                    type="text" 
+                    placeholder="John Doe" 
+                    class="input input-bordered bg-base-100 w-full" 
+                    required 
+                  />
                 </div>
                 <div class="form-control">
                   <label class="label">
                     <span class="label-text font-semibold">Your Email *</span>
                   </label>
-                  <input type="email" placeholder="john@company.com" class="input input-bordered bg-base-100" required />
+                  <input 
+                    type="email" 
+                    placeholder="john@company.com" 
+                    class="input input-bordered bg-base-100 w-full" 
+                    required 
+                  />
                 </div>
               </div>
 
               <!-- Company Name and Phone Row -->
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-6 justify-items-center">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div class="form-control">
                   <label class="label">
                     <span class="label-text font-semibold">Company Name</span>
                   </label>
-                  <input type="text" placeholder="Your Company" class="input input-bordered bg-base-100" />
+                  <input 
+                    type="text" 
+                    placeholder="Your Company" 
+                    class="input input-bordered bg-base-100 w-full" 
+                  />
                 </div>
                 <div class="form-control">
                   <label class="label">
                     <span class="label-text font-semibold">Phone Number</span>
                   </label>
-                  <input type="tel" placeholder="+1 (555) 123-4567" class="input input-bordered bg-base-100" />
+                  <input 
+                    type="tel" 
+                    placeholder="+1 (555) 123-4567" 
+                    class="input input-bordered bg-base-100 w-full" 
+                  />
                 </div>
               </div>
 
@@ -197,21 +216,31 @@
                 <label class="label">
                   <span class="label-text font-semibold">Subject *</span>
                 </label>
-                <input type="text" placeholder="How can we help you?" class="input input-bordered bg-base-100" required />
+                <input 
+                  type="text" 
+                  placeholder="How can we help you?" 
+                  class="input input-bordered bg-base-100 w-full" 
+                  required 
+                />
               </div>
 
               <!-- Message -->
-              <div class="form-control w">
+              <div class="form-control">
                 <label class="label">
                   <span class="label-text font-semibold">Your Message *</span>
                 </label>
-                <textarea class="textarea textarea-bordered bg-base-100 h-32" placeholder="Tell us more about your needs..." required></textarea>
+                <textarea 
+                  class="textarea textarea-bordered bg-base-100 w-full" 
+                  placeholder="Tell us more about your needs..." 
+                  rows="5"
+                  required
+                ></textarea>
               </div>
 
               <!-- Submit Button -->
               <div class="form-control">
-                <button type="submit" class="btn bg-primary hover:bg-accent text-white border-none rounded-md w-full">
-                  <Icon name="mdi:send" class="text-xl mr-2" />
+                <button type="submit" class="btn btn-neutral w-full text-base">
+                  <Icon name="mdi:send" class="text-xl" />
                   Submit Message
                 </button>
               </div>
@@ -221,7 +250,6 @@
         </div>
       </div>
     </section>
-
 
     <!-- READY TO START  -->
     <section class="bg-base-200 py-20 px-4">
