@@ -84,7 +84,9 @@ const menuLists: IMenuObject[] = [
   <nav class="navbar bg-base-100 shadow-sm sticky top-0 z-50">
     <div class="max-w-7xl mx-auto w-full px-4 flex justify-between items-center">
       <!-- LOGO -->
-      <a class="text-2xl font-bold text-primary">{{ 'Trac45' }}</a>
+       <NuxtLink to="/">
+        <Logo />
+      </NuxtLink>
       <!-- NAV LINKS (Dropdowns) -->
       <div class="hidden md:flex items-center gap-1">
         <template v-for="(menu, index) in menuLists" :key="index">
