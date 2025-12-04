@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { MapPin as MapPinIcon, Building2 as BuildingOffice2Icon, ShieldCheck as ShieldCheckIcon, LifeBuoy as LifebuoyIcon, CheckCircle as CheckCircleIcon, Headphones as HeadphonesIcon } from "lucide-vue-next";
 </script>
 
 <style scoped>

@@ -1,3 +1,5 @@
+<script setup lang="ts"></script>
+
 <template>
   <nav class="navbar bg-[#1a365d] text-white px-6 py-3 shadow-md sticky top-0 z-50">
     <div class="max-w-7xl mx-auto w-full flex items-center justify-between">
@@ -105,9 +107,3 @@
   </nav>
 </template>
 
-<script setup>
-import { ref } from 'vue'
-import { Phone, Menu, X, ChevronDown } from "lucide-vue-next"
-
-const menuOpen = ref(false)
-</script>
