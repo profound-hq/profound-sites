@@ -1,109 +1,205 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+const menuOpen = ref(false);
+
+import { type IMenuObject } from "@pro/shared/types";
+
+const menuLists: IMenuObject[] = [
+  {
+    path: "/",
+    label: "Home",
+  },
+  {
+    path: "#",
+    label: "Our Services",
+    children: [
+      {
+        path: "#",
+        label: "CCTV Solutions",
+      },
+      {
+        path: "#",
+        label: "Access Control",
+      },
+      {
+        path: "#",
+        label: "Security Alarm",
+      },
+      {
+        path: "#",
+        label: "Home Automation",
+      },
+      {
+        path: "#",
+        label: "POS Solutions",
+      },
+    ],
+  },
+  {
+    path: "#",
+    label: "Industries",
+    children: [
+      {
+        path: "#",
+        label: "Oil & Gass",
+      },
+      {
+        path: "#",
+        label: "Transportation",
+      },
+      {
+        path: "#",
+        label: "Logistics",
+      },
+      {
+        path: "#",
+        label: "Shipping",
+      },
+    ],
+  },
+  {
+    path: "#",
+    label: "Company",
+    children: [
+      {
+        path: "#",
+        label: "About Us",
+      },
+      {
+        path: "#",
+        label: "Contact",
+      },
+      {
+        path: "#",
+        label: "Case Studies",
+      },
+      {
+        path: "#",
+        label: "FAQ's",
+      },
+      {
+        path: "#",
+        label: "Blog",
+      },
+    ],
+  },
+];
+</script>
 
 <template>
-  <nav class="navbar bg-[#1a365d] text-white px-6 py-3 shadow-md sticky top-0 z-50">
-    <div class="max-w-7xl mx-auto w-full flex items-center justify-between">
+  <div class="drawer sticky top-0 z-99">
+    <input id="mobile-drawer" type="checkbox" class="drawer-toggle" />
+    <div class="drawer-content flex flex-col">
+      <nav class="navbar bg-[#1a365d] text-white px-6 py-3 shadow-md">
+        <div class="mx-auto w-full flex items-center justify-between">
+          <!-- LOGO -->
+          <NuxtLink to="/" class="tracking-wide flex gap-1.5 items-center">
+            <Logo />
+            <span class="text-2xl font-extrabold">
+              {{ "Profound" }}
+            </span>
+          </NuxtLink>
 
-      <!-- LOGO -->
-      <NuxtLink to="/" class="text-2xl font-extrabold tracking-wide">
-        PROFOUND
-      </NuxtLink>
+          <div class="hidden md:flex items-center space-x-2">
+            <template v-for="(menu, index) in menuLists" :key="index">
+              <NuxtLink v-if="!menu.children" :to="menu.path">
+                <div class="dropdown dropdown-hover">
+                  <label
+                    tabindex="0"
+                    class="flex items-center gap-1 cursor-pointer"
+                  >
+                    <span class="btn">
+                      {{ menu.label }}
+                    </span>
+                  </label>
+                </div>
+              </NuxtLink>
+              <div v-else class="dropdown dropdown-hover">
+                <NuxtLink :to="menu.path">
+                  <label tabindex="0" class="gap-1 cursor-pointer">
+                    <div class="btn btn-ghost flex flex-row items-center">
+                      <span>{{ menu.label }}</span>
+                      <Icon name="lucide:chevron-down" />
+                    </div>
+                  </label>
+                </NuxtLink>
+                <ul
+                  v-if="menu.children && menu.children.length > 0"
+                  tabindex="0"
+                  class="dropdown-content menu p-2 shadow bg-base-100 text-primary rounded-box min-w-56"
+                >
+                  <li v-for="childMenu in menu.children">
+                    <NuxtLink :to="childMenu.path">{{
+                      childMenu.label
+                    }}</NuxtLink>
+                  </li>
+                </ul>
+              </div>
+            </template>
+          </div>
 
-      <!-- DESKTOP MENU -->
-      <div class="hidden md:flex items-center space-x-8">
-
-        <NuxtLink to="/" class="hover:text-gray-300">HOME</NuxtLink>
-
-        <!-- OUR SERVICES DROPDOWN -->
-        <div class="dropdown dropdown-hover">
-          <label tabindex="0" class="cursor-pointer flex items-center gap-1">
-            OUR SERVICES
-            <ChevronDown class="w-4 h-4" />
-          </label>
-          <ul tabindex="0" class="dropdown-content menu shadow bg-base-100 text-black rounded-box w-56">
-            <li><NuxtLink to="/vehicle-tracking">Vehicle Tracking</NuxtLink></li>
-            <li><NuxtLink to="/fleet-management">Fleet Management</NuxtLink></li>
-            <li><NuxtLink to="/fuel-monitoring">Fuel Monitoring</NuxtLink></li>
-            <li><NuxtLink to="/speed-limiters">Speed Limiters</NuxtLink></li>
-            <li><NuxtLink to="/video-telematics">Video Telematics</NuxtLink></li>
-            <li><NuxtLink to="/vehicle-recovery">Vehicle Recovery</NuxtLink></li>
-          </ul>
+          <div class="hidden md:flex items-center gap-4">
+            <a href="tel:+2348034917363">
+              <div class="flex items-center gap-1 text-sm">
+                <Icon name="lucide:phone" />
+                <span>{{ "+234-8034917363" }}</span>
+              </div>
+            </a>
+            <NuxtLink
+              to="#"
+              class="btn btn-secondary hover:btn-accent text-white px-6 rounded-md"
+            >
+              {{ "Appointment" }}
+            </NuxtLink>
+          </div>
+          <div class="flex-none lg:hidden">
+            <label
+              for="mobile-drawer"
+              aria-label="open sidebar"
+              class="btn btn-square btn-ghost"
+            >
+              <Icon name="lucide:menu" class="text-2xl" />
+            </label>
+          </div>
         </div>
-
-        <!-- INDUSTRIES -->
-        <div class="dropdown dropdown-hover">
-          <label tabindex="0" class="cursor-pointer flex items-center gap-1">
-            INDUSTRIES
-            <ChevronDown class="w-4 h-4" />
-          </label>
-          <ul tabindex="0" class="dropdown-content menu shadow bg-base-100 text-black rounded-box w-48">
-            <li><NuxtLink to="/oil-gas">Oil & Gas</NuxtLink></li>
-            <li><NuxtLink to="/transportation">Transportation</NuxtLink></li>
-            <li><NuxtLink to="/logistics">Logistics</NuxtLink></li>
-          </ul>
-        </div>
-
-        <NuxtLink to="/about" class="hover:text-gray-300">ABOUT US</NuxtLink>
-        <NuxtLink to="/blog" class="hover:text-gray-300">BLOG</NuxtLink>
-        <NuxtLink to="/contact" class="hover:text-gray-300">CONTACT & SUPPORT</NuxtLink>
-
-        <!-- PHONE -->
-        <div class="flex items-center gap-1">
-          <Phone class="w-4 h-4" />
-          <span>12345678</span>
-        </div>
-
-        <!-- CTA -->
-        <NuxtLink to="/appointment" class="btn btn-error text-white px-6 rounded-md">
-          APPOINTMENT
-        </NuxtLink>
-
-      </div>
-
-      <!-- MOBILE MENU BUTTON -->
-      <div class="md:hidden">
-        <button @click="menuOpen = !menuOpen" class="btn btn-sm btn-ghost">
-          <Menu v-if="!menuOpen" class="w-6 h-6" />
-          <X v-else class="w-6 h-6" />
-        </button>
-      </div>
-
+      </nav>
     </div>
-
-    <!-- MOBILE DROPDOWN MENU -->
-    <div v-if="menuOpen" class="md:hidden bg-[#1a365d] text-white p-4 space-y-4">
-
-      <NuxtLink to="/" class="block">Home</NuxtLink>
-
-      <details class="dropdown">
-        <summary class="cursor-pointer">Our Services</summary>
-        <ul class="pl-4 space-y-2">
-          <li><NuxtLink to="/vehicle-tracking">Vehicle Tracking</NuxtLink></li>
-          <li><NuxtLink to="/fleet-management">Fleet Management</NuxtLink></li>
-          <li><NuxtLink to="/fuel-monitoring">Fuel Monitoring</NuxtLink></li>
-          <li><NuxtLink to="/speed-limiters">Speed Limiters</NuxtLink></li>
-          <li><NuxtLink to="/video-telematics">Video Telematics</NuxtLink></li>
-          <li><NuxtLink to="/vehicle-recovery">Vehicle Recovery</NuxtLink></li>
-        </ul>
-      </details>
-
-      <details class="dropdown">
-        <summary class="cursor-pointer">Industries</summary>
-        <ul class="pl-4 space-y-2">
-          <li><NuxtLink to="/oil-gas">Oil & Gas</NuxtLink></li>
-          <li><NuxtLink to="/transportation">Transportation</NuxtLink></li>
-          <li><NuxtLink to="/logistics">Logistics</NuxtLink></li>
-        </ul>
-      </details>
-
-      <NuxtLink to="/about" class="block">About Us</NuxtLink>
-      <NuxtLink to="/blog" class="block">Blog</NuxtLink>
-      <NuxtLink to="/contact" class="block">Contact & Support</NuxtLink>
-
-      <NuxtLink to="/appointment" class="btn btn-error w-full text-white rounded-md">
-        Appointment
-      </NuxtLink>
+    <div class="drawer-side z-90">
+      <label
+        for="mobile-drawer"
+        aria-label="close sidebar"
+        class="drawer-overlay"
+      ></label>
+      <ul class="menu bg-base-200 rounded-box min-h-full w-64">
+        <li>
+          <div class="mb-8 flex justify-center items-center p-8 w-full">
+            <NuxtLink
+              to="#"
+              class="btn btn-secondary hover:btn-accent w-full text-white rounded-md"
+            >
+              {{ "Appointment" }}
+            </NuxtLink>
+          </div>
+        </li>
+        <template v-for="(menu, index) in menuLists" :key="index">
+          <li v-if="!menu.children">
+            <NuxtLink :to="menu.path">{{ menu.label }}</NuxtLink>
+          </li>
+          <li v-else>
+            <span class="menu-dropdown-toggle menu-dropdown-show">{{
+              menu.label
+            }}</span>
+            <ul class="menu-dropdown menu-dropdown-show">
+              <li
+                v-if="menu.children && menu.children.length > 0"
+                v-for="(childMenu, childIndex) in menu.children"
+                :key="childIndex"
+              >
+                <NuxtLink :to="childMenu.path">{{ childMenu.label }}</NuxtLink>
+              </li>
+            </ul>
+          </li>
+        </template>
+      </ul>
     </div>
-  </nav>
+  </div>
 </template>
-
