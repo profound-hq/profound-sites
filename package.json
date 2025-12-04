@@ -41,8 +41,8 @@
     "@pro/trac": "workspace:*"
   },
   "devDependencies": {
-    "rimraf": "6.0.1",
-    "@types/bun": "latest"
+    "@types/bun": "latest",
+    "rimraf": "6.0.1"
   },
   "peerDependencies": {
     "typescript": "catalog:"
