@@ -8,9 +8,12 @@
 // );
 
 const route = useRoute();
-const baseTitle = "Plott - A POI & Personnel monitoring platform";
+
+const description =
+  "GPS & Asset Tracking, Fleet Management, Fuel Monitoring & General IOT";
+const baseTitle = `Trac45 - ${description}`;
 const currentTitle = computed(() => {
-  const pageTitle = route.meta?.title ?? ("Missing" as string);
+  const pageTitle = route.meta?.title ?? ("" as string);
   return `${pageTitle} :: ${baseTitle}`;
 });
 
@@ -18,15 +21,13 @@ useHead({
   meta: [
     { charset: "utf-8" },
     { name: "viewport", content: "width=device-width, initial-scale=1" },
-    // { key: "theme-color", name: "theme-color", content: color },
+    { key: "theme-color", name: "theme-color", content: "#12447f" },
   ],
   link: [{ rel: "icon", href: "/favicon.ico" }],
   htmlAttrs: {
-    // lang: "en",
+    lang: "en",
   },
 });
-
-const description = "A POI & Personnel monitoring platform";
 
 useSeoMeta({
   title: currentTitle.value,
