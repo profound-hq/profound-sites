@@ -99,7 +99,7 @@ const menuLists: IMenuObject[] = [
             </span>
           </NuxtLink>
 
-          <div class="hidden md:flex items-center space-x-2">
+          <div class="hidden lg:flex items-center space-x-2">
             <template v-for="(menu, index) in menuLists" :key="index">
               <NuxtLink v-if="!menu.children" :to="menu.path">
                 <div class="dropdown dropdown-hover">
@@ -146,7 +146,7 @@ const menuLists: IMenuObject[] = [
             </a>
             <NuxtLink
               to="#"
-              class="btn btn-secondary hover:btn-accent text-white px-6 rounded-md"
+              class="btn btn-outline btn-secondary hover:btn-accent text-white px-6 rounded-md"
             >
               {{ "Appointment" }}
             </NuxtLink>
