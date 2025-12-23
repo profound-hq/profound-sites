@@ -45,7 +45,6 @@ const personnels: TeamPersonnel[] = [
         "
       ></div>
     </div>
-
     <!-- Decorative Target Icon -->
     <div class="absolute top-20 right-20 opacity-15 hidden lg:block">
       <Icon name="mdi:target" class="text-[220px]" />

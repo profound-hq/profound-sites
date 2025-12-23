@@ -66,6 +66,8 @@ const breadcrumbs = computed(() => {
           {{ decsription }}
         </p>
       </div>
+
+      <slot name="inner" />
     </div>
     <slot />
   </section>

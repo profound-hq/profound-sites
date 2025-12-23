@@ -36,12 +36,11 @@ definePageMeta({
         <Icon name="mdi:video" class="text-9xl opacity-30" />
       </div>
     </div>
-
-    <div class="px-2 md:pl-18">
+    <template #inner>
       <button class="btn btn-lg btn-primary rounded-lg px-8 capitalize">
         {{ "Get Started" }}
       </button>
-    </div>
+    </template>
   </SubHero>
 
   <!--   KEY FEATURES            -->

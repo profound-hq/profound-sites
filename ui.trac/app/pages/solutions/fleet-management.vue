@@ -10,11 +10,19 @@ definePageMeta({
     title="Fleet Management"
     decsription="Advanced tracking and management solutions for your fleet operations"
   >
-    <div class="px-2 md:pl-18">
+    <!-- Decorative Car Icon -->
+    <div class="absolute top-20 right-20 opacity-10 hidden lg:block">
+      <div
+        class="w-64 h-64 rounded-full border-8 border-white flex items-center justify-center"
+      >
+        <Icon name="lucide:truck" class="text-9xl" />
+      </div>
+    </div>
+    <template #inner>
       <button class="btn btn-lg btn-primary rounded-lg px-8 capitalize">
         {{ "Get Started" }}
       </button>
-    </div>
+    </template>
   </SubHero>
 
   <section class="bg-base-100 py-8 px-4">

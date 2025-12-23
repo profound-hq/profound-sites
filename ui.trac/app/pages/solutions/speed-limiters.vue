@@ -33,11 +33,11 @@ definePageMeta({
         <Icon name="mdi:speedometer" class="text-9xl" />
       </div>
     </div>
-    <div class="px-2 md:pl-18">
+    <template #inner>
       <button class="btn btn-lg btn-primary rounded-lg px-8 capitalize">
         {{ "Get Started" }}
       </button>
-    </div>
+    </template>
   </SubHero>
 
   <!-- RELIABLE TRACKING SOLUTIONS -->
