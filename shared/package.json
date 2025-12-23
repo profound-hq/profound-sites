@@ -16,6 +16,8 @@
     "@nuxt/icon": "catalog:",
     "@nuxt/image": "catalog:",
     "@nuxt/scripts": "catalog:",
+    "@nuxtjs/robots": "^5.6.7",
+    "@nuxtjs/sitemap": "^7.5.0",
     "@unhead/vue": "catalog:",
     "better-sqlite3": "catalog:",
     "daisyui": "catalog:",
@@ -26,6 +28,7 @@
   },
   "devDependencies": {
     "@iconify-json/lucide": "catalog:",
+    "@iconify-json/mdi": "catalog:",
     "@tailwindcss/typography": "catalog:",
     "@tailwindcss/vite": "catalog:"
   }

@@ -19,6 +19,7 @@
     "@types/bun": "latest",
     "typescript": "5.9.3",
     "@iconify-json/lucide": "1.2.72",
+    "@iconify-json/mdi": "1.2.3",
     "@nuxt/content": "3.8.2",
     "@nuxt/fonts": "0.12.1",
     "@nuxt/hints": "1.0.0-alpha.1",

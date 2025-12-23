@@ -10,7 +10,7 @@
 const route = useRoute();
 
 const description =
-  "GPS & Asset Tracking, Fleet Management, Fuel Monitoring & General IOT";
+  "GPS & Asset Tracking, Fleet Management, Fuel Monitoring & Logisticd/Transportation IOT and Management";
 const baseTitle = `Trac45 - ${description}`;
 const currentTitle = computed(() => {
   const pageTitle = route.meta?.title ?? ("" as string);

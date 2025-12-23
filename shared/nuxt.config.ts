@@ -11,24 +11,18 @@ export default defineNuxtConfig({
     plugins: [tailwindcss()],
   },
   modules: [
-    "@nuxt/content",
     "@nuxt/fonts",
     "@nuxt/hints",
     "@nuxt/icon",
     "@nuxt/image",
     "@nuxt/scripts",
+    "@nuxtjs/sitemap",
+    "@nuxtjs/robots",
+    "@nuxt/content",
     // "@nuxtjs/tailwindcss",
   ],
   css: [join(currentDir, "./app/assets/css/main.css")],
-  // tailwindcss: {
-  //   exposeConfig: true,
-  //   viewer: true,
-  //   postcss: {
-  //     plugins: {
-  //       "@tailwindcss/postcss": {
-  //         optimize: true,
-  //       },
-  //     },
-  //   },
-  // },
+  sitemap: {
+    zeroRuntime: true,
+  },
 });

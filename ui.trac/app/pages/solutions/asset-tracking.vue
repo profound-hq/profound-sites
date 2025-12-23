@@ -1,44 +1,43 @@
 <script setup lang="ts">
 definePageMeta({
-  title: "Asset & Vehicle Tracking Solutions",
+  title: "Asset & Vehicle Tracking",
 });
 </script>
 
 <template>
   <!--   HERO SECTION            -->
-  <section
-    class="relative text-white py-10 px-20 overflow-hidden"
-    style="
-      background: linear-gradient(
-        135deg,
-        #1e4d7b 0%,
-        #2563a8 50%,
-        #3b7ec4 100%
-      );
-    "
+  <SubHero
+    title="Asset Tracking"
+    decsription="Take full control of your fleet with real-time GPS tracking, advanced analytics, and comprehensive monitoring solutions"
   >
-    <div class="max-w-7xl mx-auto">
-      <!-- Breadcrumb -->
-      <div class="text-sm breadcrumbs mb-6">
-        <ul>
-          <li><a class="opacity-70 hover:opacity-100">Home</a></li>
-          <li><a class="opacity-70 hover:opacity-100">Solutions</a></li>
-          <li class="uppercase">{{ "Asset Tracking" }}</li>
-        </ul>
-      </div>
-
-      <div class="max-w-2xl">
-        <h1 class="text-4xl lg:text-5xl font-bold mb-6">Asset Tracking</h1>
-        <p class="text-lg opacity-90 mb-8">
-          Take full control of your fleet with real-time GPS tracking, advanced
-          analytics, and comprehensive monitoring solutions.
-        </p>
-        <button class="btn capitalize btn-lg btn-primary px-10">
-          {{ "Get Started" }}
-        </button>
+    <!-- Background Stars/Dots Pattern -->
+    <div class="absolute inset-0 opacity-20">
+      <div
+        class="absolute inset-0"
+        style="
+          background-image: radial-gradient(
+            circle,
+            rgba(255, 255, 255, 0.1) 1px,
+            transparent 1px
+          );
+          background-size: 30px 30px;
+        "
+      ></div>
+    </div>
+    <!-- Decorative Car Icon -->
+    <div class="absolute top-20 right-20 opacity-10 hidden lg:block">
+      <div
+        class="w-64 h-64 rounded-full border-8 border-white flex items-center justify-center"
+      >
+        <Icon name="lucide:car-front" class="text-9xl" />
       </div>
     </div>
-  </section>
+    <div class="px-2 md:pl-18">
+      <button class="btn btn-lg btn-primary rounded-lg px-8 capitalize">
+        {{ "Get Started" }}
+      </button>
+    </div>
+  </SubHero>
 
   <!-- ADVANCED GPS SECTION -->
   <section class="bg-base-100 py-20 px-4">

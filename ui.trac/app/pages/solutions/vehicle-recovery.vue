@@ -6,76 +6,38 @@ definePageMeta({
 
 <template>
   <!--   HERO SECTION            -->
-  <section
-    class="relative text-white py-10 px-20 overflow-hidden"
-    style="
-      background: linear-gradient(
-        135deg,
-        #1e4d7b 0%,
-        #2563a8 50%,
-        #3b7ec4 100%
-      );
-    "
+  <SubHero
+    title="Vehicle Recovery"
+    decsription="Recover lost or stolen vehicles quickly with GPS-enabled tracking and 24/7 recovery support"
   >
-    <!-- Background Pattern with Circles -->
-    <div class="absolute inset-0 opacity-10">
+    <!-- Background Stars/Dots Pattern -->
+    <div class="absolute inset-0 opacity-20">
       <div
         class="absolute inset-0"
         style="
           background-image: radial-gradient(
             circle,
-            rgba(255, 255, 255, 0.2) 2px,
-            transparent 2px
+            rgba(255, 255, 255, 0.1) 1px,
+            transparent 1px
           );
-          background-size: 50px 50px;
+          background-size: 30px 30px;
         "
       ></div>
     </div>
-
-    <!-- Decorative Shield Icon -->
-    <div class="absolute top-20 right-20 opacity-20 hidden lg:block">
-      <div class="relative w-64 h-64">
-        <svg viewBox="0 0 200 220" fill="none" class="w-full h-full">
-          <path
-            d="M100 10 L170 40 L170 100 Q170 160 100 210 Q30 160 30 100 L30 40 Z"
-            stroke="currentColor"
-            stroke-width="3"
-            fill="none"
-          />
-          <circle
-            cx="100"
-            cy="110"
-            r="30"
-            stroke="currentColor"
-            stroke-width="3"
-            fill="none"
-          />
-        </svg>
+    <!-- Decorative Shiled Icon -->
+    <div class="absolute top-20 right-20 opacity-10 hidden lg:block">
+      <div
+        class="w-64 h-64 rounded-full border-8 border-white flex items-center justify-center"
+      >
+        <Icon name="mdi:shield-plus" class="text-9xl" />
       </div>
     </div>
-
-    <div class="max-w-7xl mx-auto relative z-10">
-      <!-- Breadcrumb -->
-      <div class="text-sm breadcrumbs mb-8">
-        <ul>
-          <li><a class="opacity-70 hover:opacity-100">Home</a></li>
-          <li><a class="opacity-70 hover:opacity-100">Solutions</a></li>
-          <li>VEHICLE RECOVERY</li>
-        </ul>
-      </div>
-
-      <div class="max-w-2xl">
-        <h1 class="text-4xl lg:text-5xl font-bold mb-6">Vehicle Recovery</h1>
-        <p class="text-lg opacity-90 mb-8">
-          Recover lost or stolen vehicles quickly with GPS-enabled tracking and
-          24/7 recovery support
-        </p>
-        <button class="btn capitalize btn-lg btn-primary px-10">
-          {{ "Get Started" }}
-        </button>
-      </div>
+    <div class="px-2 md:pl-18">
+      <button class="btn btn-lg btn-primary rounded-lg px-8 capitalize">
+        {{ "Get Started" }}
+      </button>
     </div>
-  </section>
+  </SubHero>
 
   <!--   SERVICE FEATURES        -->
   <section class="bg-base-200 py-20 px-4">

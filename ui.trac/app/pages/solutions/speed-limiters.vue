@@ -6,16 +6,9 @@ definePageMeta({
 
 <template>
   <!--  HERO SECTION  -->
-  <section
-    class="relative text-white py-10 px-20 overflow-hidden"
-    style="
-      background: linear-gradient(
-        135deg,
-        #1e4d7b 0%,
-        #2563a8 50%,
-        #3b7ec4 100%
-      );
-    "
+  <SubHero
+    title="Speed Limiters"
+    decsription="Promote safety and compliance with adjustable speed controls that protect your drivers, vehicles, and bottom line"
   >
     <!-- Background Stars/Dots Pattern -->
     <div class="absolute inset-0 opacity-20">
@@ -40,29 +33,12 @@ definePageMeta({
         <Icon name="mdi:speedometer" class="text-9xl" />
       </div>
     </div>
-
-    <div class="max-w-7xl mx-auto relative z-10">
-      <!-- Breadcrumb -->
-      <div class="text-sm breadcrumbs mb-8">
-        <ul>
-          <li><a class="opacity-70 hover:opacity-100">Home</a></li>
-          <li><a class="opacity-70 hover:opacity-100">Solutions</a></li>
-          <li>SPEED LIMITERS</li>
-        </ul>
-      </div>
-
-      <div class="max-w-2xl">
-        <h1 class="text-4xl lg:text-5xl font-bold mb-6">Speed Limiters</h1>
-        <p class="text-lg opacity-90 mb-8">
-          Promote safety and compliance with adjustable speed controls that
-          protect your drivers, vehicles, and bottom line
-        </p>
-        <button class="btn capitalize btn-lg btn-primary px-10">
-          {{ "Get Started" }}
-        </button>
-      </div>
+    <div class="px-2 md:pl-18">
+      <button class="btn btn-lg btn-primary rounded-lg px-8 capitalize">
+        {{ "Get Started" }}
+      </button>
     </div>
-  </section>
+  </SubHero>
 
   <!-- RELIABLE TRACKING SOLUTIONS -->
   <section class="bg-base-100 py-16 px-4">

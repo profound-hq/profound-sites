@@ -8,30 +8,16 @@ definePageMeta({
 
 <template>
   <!-- HERO SECTION   -->
-  <section class="relative bg-primary text-white py-20 px-4 overflow-hidden">
+
+  <SubHero
+    title="Get In Touch"
+    decsription="Have questions? We're here to help. Reach out to our team and we'll get back to you as soon as possible."
+  >
     <!-- Decorative Contact Icon -->
     <div class="absolute top-20 right-20 opacity-10 hidden lg:block">
-      <Icon name="mdi:account-box-outline" class="text-[280px]" />
+      <Icon name="mdi:account-box-outline" class="text-[250px]" />
     </div>
-
-    <div class="max-w-7xl mx-auto relative z-10">
-      <!-- Breadcrumb -->
-      <div class="text-sm breadcrumbs mb-8">
-        <ul>
-          <li><a class="opacity-70 hover:opacity-100">Home</a></li>
-          <li>CONTACT</li>
-        </ul>
-      </div>
-
-      <div class="max-w-2xl">
-        <h1 class="text-4xl lg:text-5xl font-bold mb-6">Get In Touch</h1>
-        <p class="text-lg opacity-90">
-          Have questions? We're here to help. Reach out to our team and we'll
-          get back to you as soon as possible.
-        </p>
-      </div>
-    </div>
-  </section>
+  </SubHero>
 
   <!-- CONTACT INFO CARDS  -->
   <section class="bg-base-100 py-20 px-4">

@@ -28,6 +28,7 @@
   "devDependencies": {
     "@pro/shared": "workspace:*",
     "@iconify-json/lucide": "catalog:",
+    "@iconify-json/mdi": "catalog:",
     "@tailwindcss/typography": "catalog:",
     "@tailwindcss/vite": "catalog:",
     "@vite-pwa/assets-generator": "catalog:"

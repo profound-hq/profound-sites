@@ -6,41 +6,16 @@ definePageMeta({
 
 <template>
   <!-- HERO SECTION -->
-  <section
-    class="relative text-white py-10 px-20 overflow-hidden"
-    style="
-      background: linear-gradient(
-        135deg,
-        #1e4d7b 0%,
-        #2563a8 50%,
-        #3b7ec4 100%
-      );
-    "
+  <SubHero
+    title="Fleet Management"
+    decsription="Advanced tracking and management solutions for your fleet operations"
   >
-    <div class="max-w-7xl mx-auto">
-      <!-- Breadcrumb -->
-      <div class="text-sm breadcrumbs mb-8">
-        <ul>
-          <li><a class="opacity-70 hover:opacity-100">Home</a></li>
-          <li><a class="opacity-70 hover:opacity-100">Solutions</a></li>
-          <li>Fleet Management</li>
-        </ul>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-        <!-- Left Content -->
-        <div>
-          <h1 class="text-4xl lg:text-5xl font-bold mb-6">Fleet Management</h1>
-          <p class="text-lg opacity-90 mb-8">
-            Advanced tracking and management solutions for your fleet operations
-          </p>
-          <button class="btn capitalize btn-lg btn-primary px-10">
-            {{ "Get Started" }}
-          </button>
-        </div>
-      </div>
+    <div class="px-2 md:pl-18">
+      <button class="btn btn-lg btn-primary rounded-lg px-8 capitalize">
+        {{ "Get Started" }}
+      </button>
     </div>
-  </section>
+  </SubHero>
 
   <section class="bg-base-100 py-8 px-4">
     <div class="max-w-7xl mx-auto">

@@ -2,4 +2,8 @@ export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
   devtools: { enabled: true },
   extends: ["../shared"],
+  site: {
+    url: "https://trac45.com",
+    name: "trac45 - Asset/Vehicle Tracking Solution, Fleet Management, Vehicle Recovery, Video Telematics & Fuel Monitoring",
+  },
 });
