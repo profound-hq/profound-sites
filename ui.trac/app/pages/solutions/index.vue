@@ -1,9 +1,9 @@
 <script setup lang="ts">
 definePageMeta({
-    redirect: "/solutions/vehicle-tracking",
+  redirect: "/solutions/asset-tracking",
 });
 </script>
 
 <template>
-    <div />
+  <div />
 </template>
