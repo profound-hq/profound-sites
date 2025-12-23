@@ -11,8 +11,8 @@ const menuLists: IMenuObject[] = [
     label: "Solutions",
     children: [
       {
-        path: "/solutions/vehicle-tracking",
-        label: "Vehicle Tracking",
+        path: "/solutions/asset-tracking",
+        label: "Asset Tracking",
       },
       {
         path: "/solutions/fleet-management",
@@ -81,9 +81,7 @@ const menuLists: IMenuObject[] = [
       class="max-w-7xl mx-auto w-full px-4 flex justify-between items-center"
     >
       <!-- LOGO -->
-      <NuxtLink to="/">
-        <Logo />
-      </NuxtLink>
+      <Logo />
       <!-- NAV LINKS (Dropdowns) -->
       <div class="hidden md:flex items-center gap-1">
         <template v-for="(menu, index) in menuLists" :key="index">
@@ -123,8 +121,7 @@ const menuLists: IMenuObject[] = [
       </div>
 
       <!-- CTA BUTTON -->
-      <button class="btn btn-primary rounded-full px-6">Sign Up</button>
+      <button class="btn btn-primary text-white rounded-xl px-6">Login</button>
     </div>
   </nav>
 </template>
-

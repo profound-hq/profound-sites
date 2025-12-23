@@ -1,8 +1,6 @@
 <script setup lang="ts"></script>
 
 <template>
-  <Navbar />
-
   <section
     class="relative text-white overflow-hidden"
     style="
@@ -17,23 +15,27 @@
     <div class="max-w-7xl mx-auto w-full px-4 py-14 relative">
       <div class="max-w-xl">
         <h1 class="text-5xl lg:text-6xl font-bold leading-tight mb-6">
-          Operate at a Whole New Level.
+          {{ "Operate at a Whole New Level" }}
         </h1>
         <p class="text-lg opacity-90 mb-10">
-          Lower fuel costs, boost efficiency, track your equipment, and more.
-          All on one platform.
+          {{
+            "Lower fuel costs, boost efficiency, track your equipment, and more. All on one platform"
+          }}
         </p>
 
         <div class="flex flex-wrap gap-4">
-          <button class="btn btn-lg btn-primary rounded-full px-10">
-            GET STARTED
-          </button>
-
-          <button
-            class="btn btn-lg btn-outline text-white border-white rounded-full px-10 hover:bg-white hover:text-accent"
+          <a
+            href="/get-started"
+            class="btn btn-lg btn-secondary hover:btn-accent text-white rounded-xl px-10"
           >
-            LEARN MORE
-          </button>
+            {{ "Get Started" }}
+          </a>
+          <a
+            href="/pricing"
+            class="btn btn-lg btn-outline text-white border-white rounded-xl px-10 hover:bg-white hover:text-accent"
+          >
+            {{ "Pricing" }}
+          </a>
         </div>
       </div>
     </div>

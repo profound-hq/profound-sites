@@ -56,10 +56,12 @@ const checkItems = [
             v-for="(checkItem, index) in checkItems"
             :key="index"
           >
-            <div
-              class="bg-success/10 text-success rounded-full w-12 h-12 flex justify-center items-center"
-            >
-              <Icon name="lucide:check-circle" class="size-6" />
+            <div class="avatar">
+              <div
+                class="w-10 rounded-full bg-success/10 text-success flex justify-center items-center"
+              >
+                <Icon name="lucide:check-circle" class="size-6" />
+              </div>
             </div>
             <div class="text-base text-base-content leading-relaxed">
               {{ checkItem }}
@@ -68,13 +70,13 @@ const checkItems = [
 
           <!-- CTA Button -->
           <div class="pt-4">
-            <a
-              href="#"
+            <NuxtLink
+              to="#"
               class="link link-primary text-lg font-semibold inline-flex items-center gap-2 hover:gap-3 transition-all"
             >
               {{ "Join Our Growing Clientele" }}
               <Icon name="lucide:arrow-right" class="text-2xl" />
-            </a>
+            </NuxtLink>
           </div>
         </div>
       </div>

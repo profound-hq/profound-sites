@@ -1,0 +1,24 @@
+{
+  "name": "Trac45",
+  "phones": ["+234 803 4917363"],
+  "email": "hello@trac45.com",
+  "address": "Sunbeth Petrol Station, 501 Agege motor road, Oshodi, Lagos, Nigeria",
+  "socials": {
+    "facebook": {
+      "icon": "lucide:facebook",
+      "url": "https://facebook.com/trac45Online"
+    },
+    "twitter": {
+      "icon": "lucide:twitter",
+      "url": "https://x.com/trac45Online"
+    },
+    "instagram": {
+      "icon": "lucide:instagram",
+      "url": "https://instagram.com/trac45Online"
+    },
+    "linkedin": {
+      "icon": "lucide:linkedin",
+      "url": "https://linkedin.com/in/trac45Online"
+    }
+  }
+}
