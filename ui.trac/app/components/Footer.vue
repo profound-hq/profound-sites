@@ -124,6 +124,7 @@ const supportLinks = [
             v-for="socialLink in Object.values(siteInfo.socials)"
             :to="socialLink.url"
             class="btn btn-ghost rounded-full px-3"
+            :aria-label="socialLink.icon"
           >
             <Icon :name="socialLink.icon" class="text-xl cursor-pointer" />
           </NuxtLink>

@@ -5,18 +5,22 @@
   "address": "Sunbeth Petrol Station, 501 Agege motor road, Oshodi, Lagos, Nigeria",
   "socials": {
     "facebook": {
+      "label": "Facebook",
       "icon": "lucide:facebook",
       "url": "https://facebook.com/trac45Online"
     },
     "twitter": {
+      "label": "Twitter (Formerly X)",
       "icon": "lucide:twitter",
       "url": "https://x.com/trac45Online"
     },
     "instagram": {
+      "label": "Instagram",
       "icon": "lucide:instagram",
       "url": "https://instagram.com/trac45Online"
     },
     "linkedin": {
+      "label": "LinkedIn",
       "icon": "lucide:linkedin",
       "url": "https://linkedin.com/in/trac45Online"
     }
