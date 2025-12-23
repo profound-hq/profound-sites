@@ -185,11 +185,13 @@ const recentArticles: ArticleItem[] = [
         <NuxtLink to="/company/contact" class="btn btn-accent rounded-lg px-8">
           {{ "Contact Us" }}
         </NuxtLink>
-        <NuxtLink class="btn btn-outline btn-white text-white rounded-lg px-8">
+        <NuxtLink
+          to="/rent-tracking-device"
+          class="btn btn-outline btn-white text-white rounded-lg px-8"
+        >
           {{ "Rent a Tracker" }}
         </NuxtLink>
       </div>
     </div>
   </section>
 </template>
-

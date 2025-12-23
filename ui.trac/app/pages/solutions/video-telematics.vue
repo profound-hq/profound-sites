@@ -6,7 +6,10 @@ definePageMeta({
 
 <template>
   <!-- HERO SECTION -->
-  <section class="relative bg-[#1e4976] text-white py-20 px-4 overflow-hidden">
+  <SubHero
+    title="Video Telematics"
+    decsription="Combine video and telematics to enhance safety and accountability across your fleet"
+  >
     <!-- Background Pattern -->
     <div class="absolute inset-0 opacity-10">
       <div
@@ -23,42 +26,23 @@ definePageMeta({
     </div>
 
     <!-- Decorative Video Camera Icon -->
-    <div class="absolute top-20 right-20 opacity-20 hidden lg:block">
+    <div class="absolute top-10 right-20 opacity-20 hidden lg:block">
       <Icon name="mdi:video-outline" class="text-9xl" />
     </div>
 
-    <div class="max-w-7xl mx-auto relative z-10">
-      <!-- Breadcrumb -->
-      <div class="text-sm breadcrumbs mb-8">
-        <ul>
-          <li><a class="opacity-70 hover:opacity-100">Home</a></li>
-          <li><a class="opacity-70 hover:opacity-100">Solutions</a></li>
-          <li>VIDEO TELEMATICS</li>
-        </ul>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-        <!-- Left Content -->
-        <div>
-          <h1 class="text-4xl lg:text-5xl font-bold mb-6">Video Telematics</h1>
-          <p class="text-lg opacity-90 mb-8">
-            Combine video and telematics to enhance safety and accountability
-            across your fleet
-          </p>
-          <button class="btn capitalize btn-lg btn-primary px-10">
-            {{ "Get Started" }}
-          </button>
-        </div>
-
-        <!-- Right Decorative Icon -->
-        <div class="hidden md:flex justify-center">
-          <div class="relative">
-            <Icon name="mdi:video" class="text-9xl opacity-30" />
-          </div>
-        </div>
+    <!-- Right Decorative Icon -->
+    <div class="absolute top-32 right-90 hidden md:flex justify-center">
+      <div class="relative">
+        <Icon name="mdi:video" class="text-9xl opacity-30" />
       </div>
     </div>
-  </section>
+
+    <div class="px-2 md:pl-18">
+      <button class="btn btn-lg btn-primary rounded-lg px-8 capitalize">
+        {{ "Get Started" }}
+      </button>
+    </div>
+  </SubHero>
 
   <!--   KEY FEATURES            -->
   <section class="bg-base-100 py-20 px-4">

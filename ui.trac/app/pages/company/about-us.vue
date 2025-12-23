@@ -27,7 +27,10 @@ const personnels: TeamPersonnel[] = [
 
 <template>
   <!--  HERO SECTION  -->
-  <section class="relative bg-primary text-white py-8 px-4 overflow-hidden">
+  <SubHero
+    title="Who We Are"
+    decsription="Leading the future of fleet management with innovative technology and unwavering commitment to excellence"
+  >
     <!-- Background Pattern -->
     <div class="absolute inset-0 opacity-10">
       <div
@@ -47,26 +50,7 @@ const personnels: TeamPersonnel[] = [
     <div class="absolute top-20 right-20 opacity-15 hidden lg:block">
       <Icon name="mdi:target" class="text-[220px]" />
     </div>
-
-    <div class="max-w-7xl mx-auto relative z-10">
-      <!-- Breadcrumb -->
-      <div class="text-sm breadcrumbs mb-8">
-        <ul>
-          <li><a class="opacity-70 hover:opacity-100">Home</a></li>
-          <li><a class="opacity-70 hover:opacity-100">Company</a></li>
-          <li>ABOUT US</li>
-        </ul>
-      </div>
-
-      <div class="max-w-2xl">
-        <h1 class="text-4xl lg:text-6xl font-bold mb-6">Who We Are</h1>
-        <p class="text-lg lg:text-xl opacity-95 mb-8">
-          Leading the future of fleet management with innovative technology and
-          unwavering commitment to excellence
-        </p>
-      </div>
-    </div>
-  </section>
+  </SubHero>
 
   <!--  OUR STORY SECTION  -->
   <section class="bg-base-100 py-20 px-4">
@@ -420,8 +404,8 @@ const personnels: TeamPersonnel[] = [
         >
           <figure class="bg-primary h-64 flex items-center justify-center">
             <img
-              src="https://via.placeholder.com/400x300/1e4976/FFFFFF?text=Michael+Anderson"
-              alt="Michael Anderson"
+              src="/team/member-placeholder.svg"
+              :alt="member.name"
               class="w-full h-full object-cover"
             />
           </figure>
@@ -435,10 +419,12 @@ const personnels: TeamPersonnel[] = [
   </section>
 
   <!-- WHY CHOOSE TRAC45  -->
-  <section class="bg-base-200 py-10 px-4">
+  <section class="bg-base-200 py-16 px-4">
     <div class="max-w-7xl mx-auto">
       <div class="text-center mb-16">
-        <h2 class="text-3xl lg:text-4xl font-bold mb-4">Why Choose Trac45</h2>
+        <h2 class="text-3xl lg:text-4xl font-bold mb-4">
+          {{ "Why Choose Trac45" }}
+        </h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">

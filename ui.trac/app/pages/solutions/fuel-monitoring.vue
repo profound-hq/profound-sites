@@ -6,16 +6,9 @@ definePageMeta({
 
 <template>
   <!--  HERO SECTION  -->
-  <section
-    class="relative text-white py-10 px-20 overflow-hidden"
-    style="
-      background: linear-gradient(
-        135deg,
-        #1e4d7b 0%,
-        #2563a8 50%,
-        #3b7ec4 100%
-      );
-    "
+  <SubHero
+    title="Fuel Monitoring"
+    decsription="Track fuel usage and detect anomalies with 24/7 monitoring to reduce costs and improve efficiency"
   >
     <!-- Background Stars/Dots Pattern -->
     <div class="absolute inset-0 opacity-20">
@@ -31,7 +24,6 @@ definePageMeta({
         "
       ></div>
     </div>
-
     <!-- Decorative Fuel Gauge Icon -->
     <div class="absolute top-20 right-20 opacity-10 hidden lg:block">
       <div
@@ -40,29 +32,12 @@ definePageMeta({
         <Icon name="mdi:gauge" class="text-9xl" />
       </div>
     </div>
-
-    <div class="max-w-7xl mx-auto relative z-10">
-      <!-- Breadcrumb -->
-      <div class="text-sm breadcrumbs mb-8">
-        <ul>
-          <li><a class="opacity-70 hover:opacity-100">Home</a></li>
-          <li><a class="opacity-70 hover:opacity-100">Solutions</a></li>
-          <li>FUEL MONITORING</li>
-        </ul>
-      </div>
-
-      <div class="max-w-2xl">
-        <h1 class="text-4xl lg:text-5xl font-bold mb-6">Fuel Monitoring</h1>
-        <p class="text-lg opacity-90 mb-8">
-          Track fuel usage and detect anomalies with 24/7 monitoring to reduce
-          costs and improve efficiency
-        </p>
-        <button class="btn capitalize btn-lg btn-primary px-10">
-          {{ "Get Started" }}
-        </button>
-      </div>
+    <div class="px-2 md:pl-18">
+      <button class="btn btn-lg btn-primary rounded-lg px-8 capitalize">
+        {{ "Get Started" }}
+      </button>
     </div>
-  </section>
+  </SubHero>
 
   <!-- FUEL MONITORING INFO  -->
   <section class="bg-base-100 py-10 px-4">
