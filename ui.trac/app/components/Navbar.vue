@@ -73,6 +73,18 @@ const menuLists: IMenuObject[] = [
     ],
   },
 ];
+
+const menuIsActive = (path: string) => {
+  const router = useRouter();
+  const currentRoute = router.currentRoute.value.fullPath;
+  if (path === "/" && currentRoute === "/") {
+    return true;
+  } else if (currentRoute !== "/" && path === "/") {
+    return false;
+  }
+
+  return currentRoute.startsWith(path);
+};
 </script>
 
 <template>
@@ -85,44 +97,50 @@ const menuLists: IMenuObject[] = [
         >
           <!-- LOGO -->
           <Logo />
-          <!-- NAV LINKS (Dropdowns) -->
-          <div class="hidden md:flex items-center gap-1">
-            <template v-for="(menu, index) in menuLists" :key="index">
-              <NuxtLink v-if="!menu.children" :to="menu.path">
-                <div class="dropdown dropdown-hover">
-                  <label
-                    tabindex="0"
-                    class="flex items-center gap-1 cursor-pointer"
-                  >
-                    <span class="btn btn-ghost">
-                      {{ menu.label }}
-                    </span>
-                  </label>
-                </div>
-              </NuxtLink>
 
-              <div v-else class="dropdown dropdown-hover">
-                <NuxtLink :to="menu.path">
-                  <label tabindex="0" class="gap-1 cursor-pointer">
-                    <div class="btn btn-ghost flex flex-row items-center">
-                      <span>{{ menu.label }}</span>
-                      <Icon name="lucide:chevron-down" />
-                    </div>
-                  </label>
-                </NuxtLink>
-                <ul
-                  v-if="menu.children && menu.children.length > 0"
-                  tabindex="0"
-                  class="dropdown-content menu p-2 shadow bg-base-100 rounded-box w-56"
-                >
-                  <li v-for="childMenu in menu.children">
-                    <NuxtLink :to="childMenu.path">{{
-                      childMenu.label
-                    }}</NuxtLink>
-                  </li>
-                </ul>
-              </div>
-            </template>
+          <div class="hidden md:block">
+            <ul class="menu menu-md menu-horizontal px-1 space-x-2">
+              <template v-for="(menu, index) in menuLists" :key="index">
+                <li v-if="!menu.children">
+                  <NuxtLink
+                    class="py-3 px-4 rounded-lg hover:bg-accent"
+                    :class="
+                      menuIsActive(menu.path)
+                        ? 'menu-active bg-base-100 text-secondary'
+                        : 'text-primary'
+                    "
+                    :to="menu.path"
+                    >{{ menu.label }}</NuxtLink
+                  >
+                </li>
+                <li v-else>
+                  <details>
+                    <summary
+                      class="px-4 py-3 rounded-lg hover:bg-accent focus:text-primary"
+                      :class="
+                        menuIsActive(menu.path)
+                          ? 'menu-active bg-base-100 text-secondary'
+                          : 'text-primary'
+                      "
+                    >
+                      {{ menu.label }}
+                    </summary>
+                    <ul
+                      class="bg-base-100 text-primary space-x-2 p-2 min-w-[180px]"
+                    >
+                      <li
+                        v-for="childMenu in menu.children"
+                        :class="menuIsActive(menu.path) ? 'menu-active' : ''"
+                      >
+                        <NuxtLink :to="childMenu.path">{{
+                          childMenu.label
+                        }}</NuxtLink>
+                      </li>
+                    </ul>
+                  </details>
+                </li>
+              </template>
+            </ul>
           </div>
 
           <!-- CTA BUTTON -->

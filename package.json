@@ -12,7 +12,8 @@
     "packages": [
       "shared",
       "ui.profound",
-      "ui.trac"
+      "ui.trac",
+      "ui.protrack"
     ]
   },
   "catalog": {
@@ -40,7 +41,8 @@
   "dependencies": {
     "@pro/shared": "workspace:*",
     "@pro/site": "workspace:*",
-    "@pro/trac": "workspace:*"
+    "@pro/trac": "workspace:*",
+    "@prop/old.trac": "workspace:*"
   },
   "devDependencies": {
     "@types/bun": "latest",
