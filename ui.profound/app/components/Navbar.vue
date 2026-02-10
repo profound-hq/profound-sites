@@ -19,31 +19,31 @@ const menuLists: IMenuObject[] = [
     label: "Home",
   },
   {
-    path: "#",
+    path: "/services",
     label: "Our Services",
     children: [
       {
-        path: "#",
+        path: "/services/cctv-solutions",
         label: "CCTV Solutions",
       },
       {
-        path: "#",
+        path: "/services/access-control",
         label: "Access Control",
       },
       {
-        path: "#",
+        path: "/services/security-alarm",
         label: "Security Alarm",
       },
       {
-        path: "#",
+        path: "/services/asset-tracking",
         label: "Asset Tracking",
       },
       {
-        path: "#",
+        path: "/services/home-automation",
         label: "Home Automation",
       },
       {
-        path: "#",
+        path: "/services/pos-solutions",
         label: "POS Solutions",
       },
     ],
@@ -53,19 +53,19 @@ const menuLists: IMenuObject[] = [
     label: "Industries",
     children: [
       {
-        path: "#",
+        path: "/industries/oil-and-gas",
         label: "Oil & Gas",
       },
       {
-        path: "#",
+        path: "/industries/transportation",
         label: "Transportation",
       },
       {
-        path: "#",
+        path: "/industries/logistics",
         label: "Logistics",
       },
       {
-        path: "#",
+        path: "/industries/shipping",
         label: "Shipping",
       },
     ],
@@ -75,32 +75,28 @@ const menuLists: IMenuObject[] = [
     label: "Store",
   },
   {
-    path: "#",
+    path: "/company",
     label: "Company",
     children: [
       {
-        path: "#",
+        path: "/company/about-us",
         label: "About Us",
       },
       {
-        path: "#",
+        path: "/company/contact",
         label: "Contact",
       },
       {
-        path: "#",
+        path: "/company/case-studies",
         label: "Case Studies",
       },
       {
-        path: "#",
+        path: "/company/faqs",
         label: "FAQ's",
       },
       {
-        path: "#",
+        path: "/company/blog",
         label: "Blog",
-      },
-      {
-        path: "#",
-        label: "Trac45",
       },
     ],
   },

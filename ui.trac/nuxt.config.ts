@@ -3,7 +3,7 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   extends: ["../shared"],
   site: {
-    url: "https://trac45.com",
+    url: "https://www.trac45.com",
     name: "trac45 - Asset/Vehicle Tracking Solution, Fleet Management, Vehicle Recovery, Video Telematics & Fuel Monitoring",
   },
 });

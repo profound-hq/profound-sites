@@ -15,11 +15,12 @@ const quickLinks: IFooterLink[] = [
 ];
 
 const serviceLinks: IFooterLink[] = [
-  { path: "/services/cctv-systems", label: "CCTV Systems" },
+  { path: "/services/cctv-solutions", label: "CCTV Systems" },
   { path: "/services/asset-tracking", label: "Asset Tracking" },
   { path: "/services/access-control", label: "Access Control" },
-  { path: "/services/alarm-systems", label: "Alarm Systems" },
-  { path: "/services/pos-software", label: "POS Software" },
+  { path: "/services/security-alarm", label: "Alarm Systems" },
+  { path: "/services/home-automation", label: "Home Automation" },
+  { path: "/services/pos-solutions", label: "POS Solutions" },
 ];
 
 const email = ref("");

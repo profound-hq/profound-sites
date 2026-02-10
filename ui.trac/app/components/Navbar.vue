@@ -68,7 +68,7 @@ const menuLists: IMenuObject[] = [
       },
       {
         path: "#",
-        label: "Blog",
+        label: "Articles",
       },
     ],
   },
