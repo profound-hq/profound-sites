@@ -1,9 +1,9 @@
 <script setup lang="ts">
 definePageMeta({
-  title: "Privacy Policy",
+  title: "Terms of Service",
 });
 </script>
 
 <template>
-  <div>{{ ".." }}</div>
+    <div>Terms of Service</div>
 </template>

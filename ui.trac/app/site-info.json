@@ -1,5 +1,7 @@
 {
   "name": "Trac45",
+  "company": "Profound Telematics",
+  "companyUrl": "https://www.profound.ng",
   "phones": ["+234 803 4917363"],
   "email": "hello@trac45.com",
   "address": "Sunbeth Petrol Station, 501 Agege motor road, Oshodi, Lagos, Nigeria",
@@ -7,22 +9,22 @@
     "facebook": {
       "label": "Facebook",
       "icon": "lucide:facebook",
-      "url": "https://facebook.com/trac45Online"
+      "url": "https://facebook.com/trac45HQ"
     },
     "twitter": {
       "label": "Twitter (Formerly X)",
       "icon": "lucide:twitter",
-      "url": "https://x.com/trac45Online"
+      "url": "https://x.com/trac45HQ"
     },
     "instagram": {
       "label": "Instagram",
       "icon": "lucide:instagram",
-      "url": "https://instagram.com/trac45Online"
+      "url": "https://instagram.com/trac45HQ"
     },
     "linkedin": {
       "label": "LinkedIn",
       "icon": "lucide:linkedin",
-      "url": "https://linkedin.com/in/trac45Online"
+      "url": "https://linkedin.com/company/trac45HQ"
     }
   }
 }

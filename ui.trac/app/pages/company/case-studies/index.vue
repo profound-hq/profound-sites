@@ -1,9 +1,9 @@
 <script setup lang="ts">
 definePageMeta({
-  title: "Cookie Policy",
+  title: "Case Studies",
 });
 </script>
 
 <template>
-  <div>{{ ".." }}</div>
+    <div>Case Studies</div>
 </template>

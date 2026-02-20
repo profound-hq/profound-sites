@@ -39,8 +39,10 @@ const handleSubscribe = () => {
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
         <!-- Company Column -->
         <div>
-          <h3 class="text-2xl font-bold mb-6">{{ "Profound" }}</h3>
-
+          <!-- <h3 class="text-2xl font-bold mb-6">{{ "Profound" }}</h3> -->
+           <div class="mb-8">
+            <Logo />
+           </div>
           <div class="space-y-4 text-sm">
             <div class="flex items-center gap-3">
               <Icon name="lucide:mail" class="size-5" />

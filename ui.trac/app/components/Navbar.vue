@@ -55,20 +55,24 @@ const menuLists: IMenuObject[] = [
     ],
   },
   {
-    path: "#",
+    path: "/resources",
     label: "Resources",
     children: [
       {
-        path: "#",
+        path: "/resources/support",
         label: "Support",
       },
       {
-        path: "#",
+        path: "/resources/faqs",
         label: "FAQ's",
       },
       {
-        path: "#",
+        path: "/resources/articles",
         label: "Articles",
+      },
+      {
+        path: "/resources/devices",
+        label: "Supported Devices",
       },
     ],
   },
@@ -92,49 +96,31 @@ const menuIsActive = (path: string) => {
     <input id="mobile-drawer" type="checkbox" class="drawer-toggle" />
     <div class="drawer-content flex flex-col">
       <nav class="navbar bg-base-100 shadow-sm sticky top-0 z-50">
-        <div
-          class="max-w-7xl mx-auto w-full px-4 flex justify-between items-center"
-        >
+        <div class="max-w-7xl mx-auto w-full px-4 flex justify-between items-center">
           <!-- LOGO -->
           <Logo />
-
           <div class="hidden md:block">
             <ul class="menu menu-md menu-horizontal px-1 space-x-2">
               <template v-for="(menu, index) in menuLists" :key="index">
                 <li v-if="!menu.children">
-                  <NuxtLink
-                    class="py-3 px-4 rounded-lg hover:bg-accent"
-                    :class="
-                      menuIsActive(menu.path)
-                        ? 'menu-active bg-base-100 text-secondary'
-                        : 'text-primary'
-                    "
-                    :to="menu.path"
-                    >{{ menu.label }}</NuxtLink
-                  >
+                  <a class="py-3 px-4 rounded-lg hover:bg-accent" :class="menuIsActive(menu.path)
+                    ? 'menu-active bg-base-100 text-secondary'
+                    : 'text-primary'
+                    " :href="menu.path">{{ menu.label }}</a>
                 </li>
                 <li v-else>
                   <details>
-                    <summary
-                      class="px-4 py-3 rounded-lg hover:bg-accent focus:text-primary"
-                      :class="
-                        menuIsActive(menu.path)
-                          ? 'menu-active bg-base-100 text-secondary'
-                          : 'text-primary'
-                      "
-                    >
+                    <summary class="px-4 py-3 rounded-lg hover:bg-accent focus:text-primary" :class="menuIsActive(menu.path)
+                      ? 'menu-active bg-base-100 text-secondary'
+                      : 'text-primary'
+                      ">
                       {{ menu.label }}
                     </summary>
-                    <ul
-                      class="bg-base-100 text-primary space-x-2 p-2 min-w-[180px]"
-                    >
-                      <li
-                        v-for="childMenu in menu.children"
-                        :class="menuIsActive(menu.path) ? 'menu-active' : ''"
-                      >
-                        <NuxtLink :to="childMenu.path">{{
+                    <ul class="bg-base-100 text-primary space-x-2 p-2 min-w-[180px]">
+                      <li v-for="childMenu in menu.children" :class="menuIsActive(menu.path) ? '' : ''">
+                        <a :href="childMenu.path">{{
                           childMenu.label
-                        }}</NuxtLink>
+                        }}</a>
                       </li>
                     </ul>
                   </details>
@@ -144,17 +130,12 @@ const menuIsActive = (path: string) => {
           </div>
 
           <!-- CTA BUTTON -->
-          <button
-            class="hidden md:block btn btn-primary text-white rounded-xl px-6"
-          >
+          <a class="hidden md:flex btn btn-primary btn-md text-white rounded-xl px-6" href="https://app.trac45.com"
+            target="_blank">
             {{ "Login" }}
-          </button>
+          </a>
           <div class="flex-none lg:hidden">
-            <label
-              for="mobile-drawer"
-              aria-label="open sidebar"
-              class="btn btn-square btn-ghost"
-            >
+            <label for="mobile-drawer" aria-label="open sidebar" class="btn btn-square btn-ghost">
               <Icon name="lucide:menu" class="text-2xl" />
             </label>
           </div>
@@ -162,37 +143,28 @@ const menuIsActive = (path: string) => {
       </nav>
     </div>
     <div class="drawer-side z-90">
-      <label
-        for="mobile-drawer"
-        aria-label="close sidebar"
-        class="drawer-overlay"
-      ></label>
+      <label for="mobile-drawer" aria-label="close sidebar" class="drawer-overlay"></label>
       <ul class="menu bg-base-200 rounded-box min-h-full w-64">
         <li>
           <div class="mb-8 flex justify-center items-center p-8 w-full">
-            <NuxtLink
-              to="#"
-              class="btn btn-primary hover:btn-accent w-full text-white rounded-md"
-            >
+            <a class="btn btn-primary hover:btn-accent w-full text-white rounded-md" href="https://app.trac45.com"
+              target="_blank">
               {{ "Login" }}
-            </NuxtLink>
+            </a>
           </div>
         </li>
         <template v-for="(menu, index) in menuLists" :key="index">
           <li v-if="!menu.children">
-            <NuxtLink :to="menu.path">{{ menu.label }}</NuxtLink>
+            <a :href="menu.path">{{ menu.label }}</a>
           </li>
           <li v-else>
             <span class="menu-dropdown-toggle menu-dropdown-show">{{
               menu.label
             }}</span>
             <ul class="menu-dropdown menu-dropdown-show">
-              <li
-                v-if="menu.children && menu.children.length > 0"
-                v-for="(childMenu, childIndex) in menu.children"
-                :key="childIndex"
-              >
-                <NuxtLink :to="childMenu.path">{{ childMenu.label }}</NuxtLink>
+              <li v-if="menu.children && menu.children.length > 0" v-for="(childMenu, childIndex) in menu.children"
+                :key="childIndex">
+                <a :href="childMenu.path">{{ childMenu.label }}</a>
               </li>
             </ul>
           </li>

@@ -110,27 +110,20 @@ const menuLists: IMenuObject[] = [
       <nav class="navbar bg-[#1a365d] text-white px-6 py-3 shadow-md">
         <div class="mx-auto w-full flex items-center justify-between">
           <!-- LOGO -->
-          <!-- TODO: Fix logo here -->
-          <NuxtLink to="/" class="tracking-wide flex gap-1.5 items-center">
-            <Logo />
-            <span class="text-2xl font-extrabold">
-              {{ "Profound" }}
-            </span>
-          </NuxtLink>
-
+          <Logo />
           <div class="hidden md:block">
             <ul class="menu menu-md menu-horizontal px-1 space-x-2">
               <template v-for="(menu, index) in menuLists" :key="index">
                 <li v-if="!menu.children">
-                  <NuxtLink
+                  <a
                     class="py-3 px-4 rounded-lg hover:bg-accent"
                     :class="
                       menuIsActive(menu.path)
                         ? 'menu-active bg-base-100 text-primary'
                         : ''
                     "
-                    :to="menu.path"
-                    >{{ menu.label }}</NuxtLink
+                    :href="menu.path"
+                    >{{ menu.label }}</a
                   >
                 </li>
                 <li v-else>
@@ -147,9 +140,9 @@ const menuLists: IMenuObject[] = [
                         v-for="childMenu in menu.children"
                         :class="menuIsActive(menu.path) ? 'menu-active' : ''"
                       >
-                        <NuxtLink :to="childMenu.path">{{
+                        <a :href="childMenu.path">{{
                           childMenu.label
-                        }}</NuxtLink>
+                        }}</a>
                       </li>
                     </ul>
                   </details>
@@ -165,11 +158,11 @@ const menuLists: IMenuObject[] = [
                 <span>{{ "+234-8034917363" }}</span>
               </div>
             </a>
-            <NuxtLink
-              to="#"
+            <a
+              href="/schedule-call"
               class="btn btn-sm btn-outline btn-secondary hover:btn-accent text-white px-6 rounded-md"
               ><Icon name="lucide:calendar-clock" />
-            </NuxtLink>
+            </a>
           </div>
           <div class="flex-none lg:hidden">
             <label
@@ -192,17 +185,17 @@ const menuLists: IMenuObject[] = [
       <ul class="menu bg-base-200 rounded-box min-h-full w-64">
         <li>
           <div class="mb-8 flex justify-center items-center p-8 w-full">
-            <NuxtLink
-              to="#"
+            <a
+              href="/schedule-call"
               class="btn btn-secondary hover:btn-accent w-full text-white rounded-md"
             >
               {{ "Appointment" }}
-            </NuxtLink>
+            </a>
           </div>
         </li>
         <template v-for="(menu, index) in menuLists" :key="index">
           <li v-if="!menu.children">
-            <NuxtLink :to="menu.path">{{ menu.label }}</NuxtLink>
+            <a :href="menu.path">{{ menu.label }}</a>
           </li>
           <li v-else>
             <span class="menu-dropdown-toggle menu-dropdown-show">{{
@@ -214,7 +207,7 @@ const menuLists: IMenuObject[] = [
                 v-for="(childMenu, childIndex) in menu.children"
                 :key="childIndex"
               >
-                <NuxtLink :to="childMenu.path">{{ childMenu.label }}</NuxtLink>
+                <a :href="childMenu.path">{{ childMenu.label }}</a>
               </li>
             </ul>
           </li>
