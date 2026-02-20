@@ -1,4 +1,2 @@
 <template>
-  <NuxtRouteAnnouncer />
-  <NuxtPage />
 </template>

@@ -99,15 +99,14 @@ const menuIsActive = (path: string) => {
         <div class="max-w-7xl mx-auto w-full px-4 flex justify-between items-center">
           <!-- LOGO -->
           <Logo />
-
           <div class="hidden md:block">
             <ul class="menu menu-md menu-horizontal px-1 space-x-2">
               <template v-for="(menu, index) in menuLists" :key="index">
                 <li v-if="!menu.children">
-                  <NuxtLink class="py-3 px-4 rounded-lg hover:bg-accent" :class="menuIsActive(menu.path)
+                  <a class="py-3 px-4 rounded-lg hover:bg-accent" :class="menuIsActive(menu.path)
                     ? 'menu-active bg-base-100 text-secondary'
                     : 'text-primary'
-                    " :to="menu.path">{{ menu.label }}</NuxtLink>
+                    " :href="menu.path">{{ menu.label }}</a>
                 </li>
                 <li v-else>
                   <details>
@@ -119,9 +118,9 @@ const menuIsActive = (path: string) => {
                     </summary>
                     <ul class="bg-base-100 text-primary space-x-2 p-2 min-w-[180px]">
                       <li v-for="childMenu in menu.children" :class="menuIsActive(menu.path) ? '' : ''">
-                        <NuxtLink :to="childMenu.path">{{
+                        <a :href="childMenu.path">{{
                           childMenu.label
-                        }}</NuxtLink>
+                        }}</a>
                       </li>
                     </ul>
                   </details>
@@ -156,7 +155,7 @@ const menuIsActive = (path: string) => {
         </li>
         <template v-for="(menu, index) in menuLists" :key="index">
           <li v-if="!menu.children">
-            <NuxtLink :to="menu.path">{{ menu.label }}</NuxtLink>
+            <a :href="menu.path">{{ menu.label }}</a>
           </li>
           <li v-else>
             <span class="menu-dropdown-toggle menu-dropdown-show">{{
@@ -165,7 +164,7 @@ const menuIsActive = (path: string) => {
             <ul class="menu-dropdown menu-dropdown-show">
               <li v-if="menu.children && menu.children.length > 0" v-for="(childMenu, childIndex) in menu.children"
                 :key="childIndex">
-                <NuxtLink :to="childMenu.path">{{ childMenu.label }}</NuxtLink>
+                <a :href="childMenu.path">{{ childMenu.label }}</a>
               </li>
             </ul>
           </li>

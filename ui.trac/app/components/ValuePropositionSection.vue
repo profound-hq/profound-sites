@@ -160,15 +160,14 @@ const recentArticles: ArticleItem[] = [
   </section>
 
   <!-- CTA SECTION -->
-  <section class="bg-primary text-primary-content pt-8 pb-24">
+  <section class="bg-primary pt-8 pb-24">
     <div class="max-w-4xl mx-auto w-full px-4 text-center">
       <p
         class="uppercase text-sm text-white font-semibold tracking-wide opacity-80"
       >
         {{ "Ready to get on board?" }}
       </p>
-
-      <h2 class="text-3xl md:text-4xl font-bold mt-4 leading-tight">
+      <h2 class="text-primary-content text-3xl md:text-4xl font-bold mt-4 leading-tight">
         {{ "Ready to revolutionalize your" }}
         <br class="hidden md:block" />
         {{ "fleet management?" }}

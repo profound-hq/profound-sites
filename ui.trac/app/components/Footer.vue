@@ -65,7 +65,6 @@ const supportLinks = [
         <div class="flex items-center gap-2 mb-4">
           <Logo />
         </div>
-
         <p class="text-sm leading-relaxed mb-6">
           Leading the future of fleet management with innovative tracking
           solutions and cutting-edge technology.
@@ -139,8 +138,10 @@ const supportLinks = [
     <div
       class="border-t border-neutral-content/20 mt-10 pt-8 pb-4 text-sm flex flex-col md:flex-row justify-between text-xs">
       <p>
-        ©{{ new Date().getFullYear() }} {{ siteInfo.company }}.
-        {{ "All rights reserved" }}
+        <span>
+          {{ 'Powered by ' }}
+        </span>
+        <a target="_blank" :href="siteInfo.companyUrl" class="text-secondary nounderline">{{ siteInfo.company }}</a>
       </p>
       <div class="flex gap-6 mt-4 md:mt-0">
         <NuxtLink class="hover:text-accent" to="/privacy-policy">{{
@@ -156,7 +157,7 @@ const supportLinks = [
     </div>
     <div class="border-t border-neutral-content/20 flex justify-center">
       <div class="flex gap-1 mt-4 text-xs">
-        <span>Powered By</span>
+        <span>Designed By</span>
         <NuxtLink class="hover:text-accent text-secondary" to="https://www.drolx.com">{{
           "drolx Lab"
         }}</NuxtLink>
