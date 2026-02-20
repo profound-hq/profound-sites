@@ -115,7 +115,7 @@ const recentArticles: ArticleItem[] = [
             <div
               class="h-56 w-full bg-neutral flex items-center justify-center text-neutral-content"
             >
-              <span class="text-sm opacity-70">Image Placeholder</span>
+              <span class="text-sm opacity-70">...</span>
             </div>
           </figure>
           <div class="card-body">

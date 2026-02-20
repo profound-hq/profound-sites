@@ -72,14 +72,10 @@ const supportLinks = [
         </p>
 
         <ul class="space-y-2 text-sm">
-          <li
-            class="flex items-center gap-1"
-            v-for="(phone, index) in siteInfo.phones"
-            :key="index"
-          >
-            <a :href="`tel:${phone}`"
-              ><Icon name="lucide:phone" class="text-md" /> {{ phone }}</a
-            >
+          <li class="flex items-center gap-1" v-for="(phone, index) in siteInfo.phones" :key="index">
+            <a :href="`tel:${phone}`">
+              <Icon name="lucide:phone" class="text-md" /> {{ phone }}
+            </a>
           </li>
           <li class="flex items-center gap-2">
             <Icon name="lucide:mail" class="text-md" />
@@ -120,12 +116,8 @@ const supportLinks = [
       <div>
         <!-- Social Icons -->
         <div class="flex gap-4 mb-8">
-          <NuxtLink
-            v-for="socialLink in Object.values(siteInfo.socials)"
-            :to="socialLink.url"
-            class="btn btn-ghost rounded-full px-3"
-            :aria-label="socialLink.icon"
-          >
+          <NuxtLink v-for="socialLink in Object.values(siteInfo.socials)" :to="socialLink.url"
+            class="btn btn-ghost rounded-full px-3" :aria-label="socialLink.icon">
             <Icon :name="socialLink.icon" class="text-xl cursor-pointer" />
           </NuxtLink>
         </div>
@@ -138,32 +130,35 @@ const supportLinks = [
         </p>
 
         <div class="flex gap-2 text-black">
-          <input
-            type="text black"
-            placeholder="Your email"
-            class="input input-bordered w-full"
-          />
+          <input type="text black" placeholder="Your email" class="input input-bordered w-full" />
           <button class="btn btn-primary">{{ "Subscribe" }}</button>
         </div>
       </div>
     </div>
 
     <div
-      class="border-t border-neutral-content/20 mt-10 pt-6 text-sm flex flex-col md:flex-row justify-between text-xs"
-    >
+      class="border-t border-neutral-content/20 mt-10 pt-8 pb-4 text-sm flex flex-col md:flex-row justify-between text-xs">
       <p>
-        ©{{ new Date().getFullYear() }} {{ siteInfo.name }}.
+        ©{{ new Date().getFullYear() }} {{ siteInfo.company }}.
         {{ "All rights reserved" }}
       </p>
       <div class="flex gap-6 mt-4 md:mt-0">
-        <NuxtLink class="hover:text-accent" to="/resources/privacy-policy">{{
+        <NuxtLink class="hover:text-accent" to="/privacy-policy">{{
           "Privacy Policy"
         }}</NuxtLink>
-        <NuxtLink class="hover:text-accent" to="/resources/cookie-policy">{{
+        <NuxtLink class="hover:text-accent" to="/cookie-policy">{{
           "Terms of Service"
         }}</NuxtLink>
-        <NuxtLink class="hover:text-accent" to="/resources/tos">{{
+        <NuxtLink class="hover:text-accent" to="/tos">{{
           "Cookie Policy"
+        }}</NuxtLink>
+      </div>
+    </div>
+    <div class="border-t border-neutral-content/20 flex justify-center">
+      <div class="flex gap-1 mt-4 text-xs">
+        <span>Powered By</span>
+        <NuxtLink class="hover:text-accent text-secondary" to="https://www.drolx.com">{{
+          "drolx Lab"
         }}</NuxtLink>
       </div>
     </div>
