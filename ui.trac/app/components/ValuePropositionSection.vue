@@ -26,32 +26,40 @@ type ArticleItem = {
   path: string;
 };
 
-const recentArticles: ArticleItem[] = [
-  {
-    title: "Future of fleet tracking systems",
-    description:
-      "Emerging technologies transforming how businesses monitor and manage vehicle networks",
-    tags: ["Technology"],
-    readLength: 5,
-    path: "#",
-  },
-  {
-    title: "Optimizing fuel efficiency with smart tracking",
-    description:
-      "Practical strategies for reducing operational costs through advanced monitoring",
-    tags: ["Operations", "Fleet Management"],
-    readLength: 4,
-    path: "#",
-  },
-  {
-    title: "AI and the next generation of fleet management",
-    description:
-      "How artificial intelligence is reshaping transportation and logistics workflows.",
-    tags: ["Technology"],
-    readLength: 7,
-    path: "#",
-  },
-];
+// const recentArticles: ArticleItem[] = [
+//   {
+//     title: "Future of fleet tracking systems",
+//     description:
+//       "Emerging technologies transforming how businesses monitor and manage vehicle networks",
+//     tags: ["Technology"],
+//     readLength: 5,
+//     path: "#",
+//   },
+//   {
+//     title: "Optimizing fuel efficiency with smart tracking",
+//     description:
+//       "Practical strategies for reducing operational costs through advanced monitoring",
+//     tags: ["Operations", "Fleet Management"],
+//     readLength: 4,
+//     path: "#",
+//   },
+//   {
+//     title: "AI and the next generation of fleet management",
+//     description:
+//       "How artificial intelligence is reshaping transportation and logistics workflows.",
+//     tags: ["Technology"],
+//     readLength: 7,
+//     path: "#",
+//   },
+// ];
+
+const { data: recentArticles } = await useAsyncData('featured.articles', () => {
+  return queryCollection('content')
+  .where('featured', '=', true)
+  .limit(3)
+  .all()
+});
+
 </script>
 
 <template>
@@ -111,34 +119,33 @@ const recentArticles: ArticleItem[] = [
           :key="index"
           class="card bg-base-200 shadow-md hover:shadow-xl transition"
         >
-          <figure>
-            <div
-              class="h-56 w-full bg-neutral flex items-center justify-center text-neutral-content"
-            >
-              <span class="text-sm opacity-70">...</span>
-            </div>
+          <figure class="h-56 overflow-hidden container mx-auto relative">
+            <img class="w-full h-56 object-cover" :src="item.image" />
+            <figcaption class="bg-neutral w-full size-full absolute top-0 left-0 p-4 opacity-65 hover:opacity-45 flex items-center justify-center text-neutral-content">
+              <Icon name="lucide:newspaper" class="text-4xl" />
+            </figcaption>
           </figure>
           <div class="card-body">
             <div class="flex items-center gap-3 text-xs mb-2">
               <span class="text-base-content/60">{{
-                `${item.readLength} Mins`
+                `${item?.readLength ?? 1} Mins`
               }}</span>
               <div v-if="item.tags.length > 0" class="flex flex-row gap-1.5">
                 <span
                   v-for="(tag, tagIndex) in item.tags"
                   v-if="item.tags.length <= 2"
                   :key="tagIndex"
-                  class="badge badge-outline rounded-sm"
+                  class="badge badge-outline rounded-sm text-capitalize"
                   >{{ tag }}</span
                 >
               </div>
             </div>
-            <h3 class="card-title text-lg">{{ item.title }}</h3>
-            <p class="text-base-content/70">
+            <h3 class="card-title text-lg line-clamp-2">{{ item.title }}</h3>
+            <p class="text-base-content/70 line-clamp-3">
               {{ item.description }}
             </p>
             <div class="card-actions mt-2">
-              <NuxtLink :to="item.path">
+              <NuxtLink :to="`/resources/articles${item.path}`">
                 <button class="btn btn-link no-underline p-0 gap-2">
                   {{ "Read More" }}
                   <Icon
@@ -154,7 +161,7 @@ const recentArticles: ArticleItem[] = [
 
       <!-- VIEW ALL BUTTON -->
       <div class="mt-12 text-center">
-        <button class="btn btn-outline rounded-lg px-10">View all</button>
+        <a href="/resources/articles" class="btn btn-outline rounded-lg px-10">View all</a>
       </div>
     </div>
   </section>

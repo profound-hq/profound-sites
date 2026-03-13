@@ -1,6 +1,8 @@
 ---
 title: A Comprehensive Guide to Telematics and Fleet Management
 publishedAt: 2026-03-01
+featured: true
+readLength: 7
 description: Telematics and fleet management is an essential way to improve safety and reliability of transport systems, enables optimizing cargo motion routes and reduces the cost. In today’s data driven transport ecosystem, telematics has become the backbone of modern fleet operation. Organisation now rely on connected system that provide real time visibility, operational intelligence, and performance optimization. In Nigeria, where logistics transportation and distribution are critical to commerce, these offer practical solutions to challenges such as fuel cost, maintenance, safety, and regulatory compliance.
 image: /images/fleet-telematics-image-01.webp
 tags:
