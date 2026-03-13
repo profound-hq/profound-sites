@@ -49,7 +49,7 @@ import siteInfo from "~/site-info.json";
       <NuxtLink
         class="btn btn-secondary hover:btn-accent text-white border-none rounded-lg px-12"
       >
-        {{ "Get Started Today" }}
+        {{ "Get Started" }}
       </NuxtLink>
     </div>
   </section>
