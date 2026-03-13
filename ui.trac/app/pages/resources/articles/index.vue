@@ -45,7 +45,13 @@ const sortedArticles = computed(() => {
     </SubHero>
 
     <!-- Articles Grid -->
-    <div class="container mx-auto px-4 md:px-16 py-16">
+    <div class="container mx-auto px-4 md:px-16 py-8">
+      <div class="mb-6 md:mb-12 w-full md:max-w-2xl mx-auto">
+        <label class="input input-lg md:input-xl input-bordered rounded-lg md:rounded-xl w-full">
+          <Icon name="lucide:search" class="text-2xl text-primary/70" />
+          <input type="search" required placeholder="Search" />
+        </label>
+      </div>
       <div v-if="sortedArticles.length > 0" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-4">
         <NuxtLink v-for="article in sortedArticles" :key="article.path" :to="`/resources/articles${article.path}`"
           class="card bg-base-200 shadow-lg hover:shadow-xl transition-shadow duration-300">
@@ -66,13 +72,13 @@ const sortedArticles = computed(() => {
                 </template>
               </div>
             </div>
-            <div>
+            <div class="pb-2">
               <p class="text-sm text-base-content/70 mt-1 line-clamp-2">{{ article.description }}</p>
             </div>
-            <div class="mt-2 text-primary/60 font-semibold flex items-center justify-start">
+            <!-- <div class="mt-2 text-primary/60 font-semibold flex items-center justify-start">
               <span>{{ 'Read More' }}</span>
               <Icon name="lucide:arrow-right" class="inline-block ml-1" />
-            </div>
+            </div> -->
           </div>
         </NuxtLink>
       </div>
@@ -82,6 +88,14 @@ const sortedArticles = computed(() => {
         <div class="text-6xl mb-4">📚</div>
         <h3 class="text-2xl font-bold mb-2">No Articles Yet</h3>
         <p class="text-base-content/70">Check back soon for fleet management insights and best practices.</p>
+      </div>
+
+      <div class="mx-auto mt-16 w-max">
+        <div class="join">
+          <button class="join-item btn btn-md">«</button>
+          <button class="join-item btn btn-md">Page 1</button>
+          <button class="join-item btn btn-md">»</button>
+        </div>
       </div>
     </div>
 
