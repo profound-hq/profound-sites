@@ -17,4 +17,5 @@ definePageMeta({
   <TrustSection />
   <SolutionsSection />
   <ValuePropositionSection />
+
 </template>
