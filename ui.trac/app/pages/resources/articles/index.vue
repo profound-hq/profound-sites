@@ -4,8 +4,25 @@ import { formatDateString } from '@pro/shared/app/utils/time-utils';
 definePageMeta({
   title: "Articles",
 });
+
+const search = ref('');
+const page = ref(1);
+const pageSize = 12;
+const skipCount = computed(() => (page.value - 1) * pageSize);
+
+const { data: totalCount } = await useAsyncData(() => {
+  return queryCollection('content')
+    .count()
+});
+const hasNext = computed(() => (totalCount.value ?? 0) > page.value * pageSize)
 const { data: articles } = await useAsyncData('articles', () => {
-  return queryCollection('content').all()
+  return queryCollection('content')
+  .where('title', 'LIKE', `%${search.value}%`)
+  .limit(pageSize)
+  .skip(skipCount.value)
+  .all()
+}, {
+  watch: [search]
 })
 
 useSeoMeta({
@@ -49,7 +66,7 @@ const sortedArticles = computed(() => {
       <div class="mb-6 md:mb-12 w-full md:max-w-2xl mx-auto">
         <label class="input input-lg md:input-xl input-bordered rounded-lg md:rounded-xl w-full">
           <Icon name="lucide:search" class="text-2xl text-primary/70" />
-          <input type="search" required placeholder="Search" />
+          <input type="search" required placeholder="Search" v-model="search" />
         </label>
       </div>
       <div v-if="sortedArticles.length > 0" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-4">
@@ -75,10 +92,6 @@ const sortedArticles = computed(() => {
             <div class="pb-2">
               <p class="text-sm text-base-content/70 mt-1 line-clamp-2">{{ article.description }}</p>
             </div>
-            <!-- <div class="mt-2 text-primary/60 font-semibold flex items-center justify-start">
-              <span>{{ 'Read More' }}</span>
-              <Icon name="lucide:arrow-right" class="inline-block ml-1" />
-            </div> -->
           </div>
         </NuxtLink>
       </div>
@@ -92,9 +105,13 @@ const sortedArticles = computed(() => {
 
       <div class="mx-auto mt-16 w-max">
         <div class="join">
-          <button class="join-item btn btn-md">«</button>
-          <button class="join-item btn btn-md">Page 1</button>
-          <button class="join-item btn btn-md">»</button>
+          <button class="join-item btn btn-md" :class="page <= 1 ? 'btn-disabled' : ''" @click="page++">
+            <Icon name="lucide:chevrons-left" class="inline-block" />
+          </button>
+          <button class="join-item btn btn-md btn-disabled">{{ `Page ${page}` }}</button>
+          <button class="join-item btn btn-md" :class="hasNext ? '' : 'btn-disabled'">
+            <Icon name="lucide:chevrons-right" class="inline-block" @click="page--" />
+          </button>
         </div>
       </div>
     </div>
