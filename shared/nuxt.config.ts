@@ -19,7 +19,6 @@ export default defineNuxtConfig({
     "@nuxtjs/sitemap",
     "@nuxtjs/robots",
     "@nuxt/content",
-    // "@nuxtjs/tailwindcss",
   ],
   css: [join(currentDir, "./app/assets/css/main.css")],
   sitemap: {

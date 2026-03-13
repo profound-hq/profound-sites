@@ -7,7 +7,7 @@ const menuLists: IMenuObject[] = [
     label: "Home",
   },
   {
-    path: "#",
+    path: "/solutions",
     label: "Solutions",
     children: [
       {
@@ -37,7 +37,7 @@ const menuLists: IMenuObject[] = [
     ],
   },
   {
-    path: "#",
+    path: "/company",
     label: "Company",
     children: [
       {
@@ -77,18 +77,6 @@ const menuLists: IMenuObject[] = [
     ],
   },
 ];
-
-const menuIsActive = (path: string) => {
-  const router = useRouter();
-  const currentRoute = router.currentRoute.value.fullPath;
-  if (path === "/" && currentRoute === "/") {
-    return true;
-  } else if (currentRoute !== "/" && path === "/") {
-    return false;
-  }
-
-  return currentRoute.startsWith(path);
-};
 </script>
 
 <template>
@@ -97,27 +85,26 @@ const menuIsActive = (path: string) => {
     <div class="drawer-content flex flex-col">
       <nav class="navbar bg-base-100 shadow-sm sticky top-0 z-50">
         <div class="max-w-7xl mx-auto w-full px-4 flex justify-between items-center">
-          <!-- LOGO -->
           <Logo />
           <div class="hidden md:block">
             <ul class="menu menu-md menu-horizontal px-1 space-x-2">
               <template v-for="(menu, index) in menuLists" :key="index">
                 <li v-if="!menu.children">
-                  <a class="py-3 px-4 rounded-lg hover:bg-accent" :class="menuIsActive(menu.path)
-                    ? 'menu-active bg-base-100 text-secondary'
+                  <a class="py-3 px-4 rounded-lg hover:bg-accent" :class="isTopMenuActive(menu.path)
+                    ? 'menu-active bg-accent/20 text-secondary'
                     : 'text-primary'
                     " :href="menu.path">{{ menu.label }}</a>
                 </li>
                 <li v-else>
                   <details>
-                    <summary class="px-4 py-3 rounded-lg hover:bg-accent focus:text-primary" :class="menuIsActive(menu.path)
-                      ? 'menu-active bg-base-100 text-secondary'
+                    <summary class="px-4 py-3 rounded-lg hover:bg-accent focus:text-primary" :class="isTopMenuActive(menu.path)
+                      ? 'menu-active bg-accent/20 text-secondary'
                       : 'text-primary'
                       ">
                       {{ menu.label }}
                     </summary>
                     <ul class="bg-base-100 text-primary space-x-2 p-2 min-w-[180px]">
-                      <li v-for="childMenu in menu.children" :class="menuIsActive(menu.path) ? '' : ''">
+                      <li v-for="childMenu in menu.children" :class="isChildMenuActive(menu.path) ? 'menu-active text-secondary' : ''">
                         <a :href="childMenu.path">{{
                           childMenu.label
                         }}</a>
