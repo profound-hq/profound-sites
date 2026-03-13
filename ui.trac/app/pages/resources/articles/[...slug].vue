@@ -29,12 +29,12 @@ useSeoMeta({
                         <li>
                             <NuxtLink to="/resources/articles">Articles</NuxtLink>
                         </li>
-                        <li>{{ articles.title }}</li>
+                        <li>{{ 'This Article' }}</li>
                     </ul>
                 </div>
                 <!-- Header -->
                 <article>
-                    <h1 class="text-4xl font-bold mb-4">{{ articles.title }}</h1>
+                    <h1 class="text-4xl leading-normal font-bold mb-5 lg:max-w-3xl line-clamp-2">{{ articles.title }}</h1>
                     <div
                         class="flex flex-wrap items-center gap-4 text-sm text-base-content/70 mb-8 pb-8 border-b border-base-300">
                         <span>📅 {{ formatDateString(articles.publishedAt) }}</span>
@@ -45,16 +45,7 @@ useSeoMeta({
                         </div>
                     </div>
                     <!-- Content Renderer -->
-                    <ContentRenderer :value="articles" class="prose prose-sm max-w-none
-              [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:mt-8 [&_h2]:mb-4
-              [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:mt-6 [&_h3]:mb-3
-              [&_p]:leading-relaxed [&_p]:mb-4
-              [&_ul]:list-disc [&_ul]:list-inside [&_ul]:mb-4
-              [&_li]:mb-2
-              [&_a]:link [&_a]:link-primary
-              [&_blockquote]:border-l-4 [&_blockquote]:border-primary [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:my-4
-              [&_code]:bg-base-200 [&_code]:px-2 [&_code]:py-1 [&_code]:rounded [&_code]:text-sm
-              [&_pre]:bg-base-200 [&_pre]:p-4 [&_pre]:rounded [&_pre]:overflow-x-auto [&_pre]:mb-4" />
+                    <ContentRenderer :value="articles" class="max-w-none prose prose-neutral prose-em:text-accent prose-headings:no-underline prose-a:text-primary/80 prose-a:no-underline prose-li:my-1" />
                 </article>
             </div>
         </div>
