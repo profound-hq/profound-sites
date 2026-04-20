@@ -8,13 +8,13 @@ export default defineNuxtConfig({
   },
   fonts: {
     local: {},
-    families: [
-      {
-        preload: true,
-        name: "Deltha",
-        provider: "local",
-        src: "/fonts/Deltha_Regular.woff2",
-      },
-    ],
+    // families: [
+    //   {
+    //     preload: true,
+    //     name: "Deltha",
+    //     provider: "local",
+    //     src: "/fonts/Deltha_Regular.woff2",
+    //   },
+    // ],
   },
 });
